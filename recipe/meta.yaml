@@ -1,5 +1,5 @@
 {% set name = "cellpy" %}
-{% set version = "2.2.3" %}
+{% set version = "2.3.0" %}
 
 package:
   name: {{ name|lower }}
@@ -7,10 +7,10 @@ package:
 
 source:
   url: https://files.pythonhosted.org/packages/source/{{ name[0] }}/{{ name }}/{{ name }}-{{ version }}.tar.gz
-  sha256: 8256c2a1122bf24e8a545e0f420acfeee5b9a86e4294af5e32fc1b45113f9fd3
+  sha256: ccb52cdb3f6ab3635951ab41de6b6a7178ea60175300767b9c52984393a127fd
 
 build:
-  number: 1
+  number: 0
   # cellpy requires-python >=3.13
   skip: true  # [py<313]
   entry_points:
@@ -26,8 +26,8 @@ requirements:
     - uv-dynamic-versioning >=0.7.0
   run:
     - python
-    # PyPI [project.dependencies] (conda names) — cellpy 2.2.3
-    - cellpycore ==0.2.8
+    # PyPI [project.dependencies] (conda names) — cellpy 2.3.0
+    - cellpycore ==0.2.9
     - charset-normalizer
     - cookiecutter
     - dateparser
@@ -75,7 +75,11 @@ test:
   imports:
     - cellpy
     - cellpycore
+  requires:
+    - pip
   commands:
+    # Fails if a run pin (e.g. cellpycore) does not match the PyPI metadata.
+    - pip check
     - cellpy --help
     - cellpy info --version
 
