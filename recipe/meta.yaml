@@ -1,5 +1,5 @@
 {% set name = "cellpy" %}
-{% set version = "2.4.2" %}
+{% set version = "2.4.4" %}
 
 package:
   name: {{ name|lower }}
@@ -7,7 +7,7 @@ package:
 
 source:
   url: https://files.pythonhosted.org/packages/source/{{ name[0] }}/{{ name }}/{{ name }}-{{ version }}.tar.gz
-  sha256: b3bd65ee3d8652b15ef92404ed06c6b5d911b3dc20e8090584a721a6ea843d5f
+  sha256: 2bad26e3da39331d81849ad946509ef713667ce2cd912892b0ded77eb037757a
 
 build:
   number: 0
